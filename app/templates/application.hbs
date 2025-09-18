@@ -1,7 +1,15 @@
 {{page-title "SherryEmber"}}
 
-{{outlet}}
-
-{{! The following component displays Ember's default welcome message. }}
-<WelcomePage />
-{{! Feel free to remove this! }}
+<div class="container">
+  <header>
+    <h1>🚀 Mi Aplicación Ember</h1>
+    <nav>
+      <LinkTo @route="index">Inicio</LinkTo>
+      <LinkTo @route="home">Home</LinkTo>
+    </nav>
+  </header>
+  
+  <main>
+    {{outlet}}
+  </main>
+</div>

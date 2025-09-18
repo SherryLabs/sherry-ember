@@ -1,0 +1,11 @@
+{{! SlinksDemo Component - Template }}
+<div class="slinks-container">
+  <h3>Connection status: {{if @isConnected "✅ Connected" "❌ Disconnected"}}</h3>
+  <div {{mount-slinks-trigger (hash 
+    adapter=@adapter 
+    url=@url 
+    enableAnalytics=true 
+    player=false
+    className="home-slinks-trigger"
+  )}}></div>
+</div>

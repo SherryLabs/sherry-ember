@@ -1,0 +1,30 @@
+{{! TurnkeyConnect Component - Template }}
+<section class="turnkey-section">
+  <h2>🔐 Connect with Turnkey</h2>
+
+  <div class="turnkey-input-group">
+    <label>Email (optional):</label>
+    <Input @value={{@email}} placeholder="user@domain.com" />
+    <div class="turnkey-hint">💡 For your backend only; Turnkey doesn't use email directly.</div>
+  </div>
+
+  {{#if @isConnected}}
+    <div class="turnkey-status">
+      <span>✅ Connected:</span>
+      <code>{{@address}}</code>
+    </div>
+    <button type="button" class="turnkey-button disconnect" {{on "click" @onDisconnect}}>
+      Disconnect
+    </button>
+  {{else}}
+    <button type="button" class="turnkey-button" disabled={{@isConnecting}} {{on "click" @onConnect}}>
+      {{if @isConnecting "⏳ Connecting..." "🚀 Connect with Turnkey"}}
+    </button>
+  {{/if}}
+
+  {{#if @error}}
+    <div class="turnkey-error">
+      {{@error}}
+    </div>
+  {{/if}}
+</section>

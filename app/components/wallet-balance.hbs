@@ -1,0 +1,70 @@
+{{! WalletBalance Component - Template }}
+<div class="wallet-balance-card">
+  <div class="wallet-header">
+    <h3>💳 My Wallet</h3>
+    {{#if this.currentAddress}}
+      <span class="network-badge avalanche">🔺 Avalanche Fuji</span>
+    {{/if}}
+  </div>
+
+  {{#if this.currentAddress}}
+    <div class="wallet-content">
+      <div class="address-section">
+        <label>Address:</label>
+        <div class="address-display">
+          <code class="address-text">{{this.formatAddress this.currentAddress}}</code>
+          <button 
+            type="button" 
+            class="copy-button" 
+            {{on "click" (fn this.copyToClipboard this.currentAddress)}}
+            title="Copy address"
+          >
+            {{if this.copied "✅" "📋"}}
+          </button>
+        </div>
+      </div>
+
+      <div class="balance-section">
+        <label>Balance:</label>
+        <div class="balance-display">
+          {{#if this.isLoadingBalance}}
+            <div class="loading-spinner">
+              <span class="spinner"></span>
+              Loading...
+            </div>
+          {{else if this.balanceError}}
+            <span class="error-text">Error loading balance</span>
+          {{else}}
+            <div class="balance-amount">
+              <span class="balance-value">{{this.balance}}</span>
+              <span class="balance-unit avax">AVAX</span>
+            </div>
+          {{/if}}
+        </div>
+        
+        <button 
+          type="button" 
+          class="refresh-button" 
+          {{on "click" this.refreshBalance}}
+          disabled={{this.isLoadingBalance}}
+        >
+          🔄 Refresh Balance
+        </button>
+      </div>
+
+      {{#if this.showFaucetHint}}
+        <div class="faucet-hint avalanche-hint">
+          💡 Need test AVAX? 
+          <a href="https://core.app/tools/testnet-faucet/?subnet=c&token=c" target="_blank" rel="noopener">
+            Get free AVAX on Fuji →
+          </a>
+        </div>
+      {{/if}}
+    </div>
+  {{else}}
+    <div class="wallet-empty">
+      <p>🔒 No wallet connected</p>
+      <p class="hint-text">Connect with Turnkey to view your balance</p>
+    </div>
+  {{/if}}
+</div>

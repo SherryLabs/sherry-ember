@@ -1,0 +1,177 @@
+{{! SendAvax Component - Template }}
+<div class="send-avax-card">
+  <div class="send-header">
+    <h3>📤 Send AVAX</h3>
+    {{#if @address}}
+      <span class="network-badge avalanche">🔺 Avalanche Fuji</span>
+    {{/if}}
+  </div>
+
+  {{#if @address}}
+    <div class="send-content">
+      {{! Formulario de envío }}
+      {{#unless this.txHash}}
+        <form {{on "submit" this.handleSend}} class="send-form">
+          
+          {{! Recipient address field }}
+          <div class="input-group">
+            <label for="recipient">Recipient address:</label>
+            <Input 
+              @type="text"
+              @value={{this.recipientAddress}}
+              placeholder="0x..."
+              class="address-input"
+              required={{true}}
+            />
+            {{#if this.addressError}}
+              <span class="error-message">❌ {{this.addressError}}</span>
+            {{/if}}
+          </div>
+
+          {{! Amount field }}
+          <div class="input-group">
+            <label for="amount">Amount (AVAX):</label>
+            <Input 
+              @type="number"
+              @value={{this.amount}}
+              placeholder="0.001"
+              step="0.0001"
+              min="0.0001"
+              class="amount-input"
+              required={{true}}
+            />
+            <div class="balance-info">
+              Available balance: <strong>{{@balance}} AVAX</strong>
+            </div>
+            {{#if this.amountError}}
+              <span class="error-message">❌ {{this.amountError}}</span>
+            {{/if}}
+          </div>
+
+          {{! Transaction summary }}
+          {{#if this.showSummary}}
+            <div class="tx-summary">
+              <h4>📋 Transaction Summary:</h4>
+              <div class="summary-item">
+                <span>From:</span>
+                <code>{{this.formatAddress @address}}</code>
+              </div>
+              <div class="summary-item">
+                <span>To:</span>
+                <code>{{this.formatAddress this.recipientAddress}}</code>
+              </div>
+              <div class="summary-item">
+                <span>Amount:</span>
+                <strong>{{this.amount}} AVAX</strong>
+              </div>
+              <div class="summary-item">
+                <span>Network:</span>
+                <span class="network-text">Avalanche Fuji Testnet</span>
+              </div>
+            </div>
+          {{/if}}
+
+          {{! Action buttons }}
+          <div class="button-group">
+            {{#if this.isConfirming}}
+              <button 
+                type="button" 
+                class="cancel-button"
+                {{on "click" this.cancelTransaction}}
+                disabled={{this.isSending}}
+              >
+                ❌ Cancel
+              </button>
+              <button 
+                type="submit" 
+                class="confirm-button"
+                disabled={{this.isSending}}
+              >
+                {{#if this.isSending}}
+                  <span class="spinner"></span>
+                  Signing...
+                {{else}}
+                  ✍️ Sign and Send
+                {{/if}}
+              </button>
+            {{else}}
+              <button 
+                type="button" 
+                class="send-button"
+                {{on "click" this.validateAndPrepare}}
+                disabled={{or (not this.recipientAddress) (not this.amount)}}
+              >
+                🚀 Prepare Send
+              </button>
+            {{/if}}
+          </div>
+        </form>
+
+      {{else}}
+        {{! Transaction completed }}
+        <div class="tx-success">
+          <div class="success-icon">✅</div>
+          <h4>Transaction Sent!</h4>
+          
+          <div class="tx-details">
+            <div class="detail-item">
+              <label>Transaction hash:</label>
+              <code class="tx-hash">{{this.txHash}}</code>
+              <button 
+                type="button" 
+                class="copy-button small"
+                {{on "click" (fn this.copyToClipboard this.txHash)}}
+              >
+                {{if this.copied "✅" "📋"}}
+              </button>
+            </div>
+            
+            <div class="detail-item">
+              <label>Status:</label>
+              {{#if this.isConfirming}}
+                <span class="pending-status">
+                  <span class="spinner"></span>
+                  Waiting for confirmation...
+                </span>
+              {{else if this.isConfirmed}}
+                <span class="confirmed-status">✅ Confirmed</span>
+              {{/if}}
+            </div>
+
+            <div class="detail-item">
+              <label>Sent to:</label>
+              <code>{{this.formatAddress this.recipientAddress}}</code>
+            </div>
+
+            <div class="detail-item">
+              <label>Amount:</label>
+              <strong>{{this.amount}} AVAX</strong>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <a 
+              href="https://testnet.snowtrace.io/tx/{{this.txHash}}" 
+              target="_blank" 
+              rel="noopener"
+              class="explorer-link"
+            >
+              🔍 View on Explorer →
+            </a>
+            <button 
+              type="button" 
+              class="new-tx-button"
+              {{on "click" this.resetForm}}
+            >
+              📤 New Transfer
+            </button>
+          </div>
+        </div>
+      {{/unless}}
+    </div>
+  {{else}}
+    <div class="wallet-empty">
+      <p>🔒 Connect your wallet to send AVAX</p>
+    </div>
+  {{/if}}
+</div>

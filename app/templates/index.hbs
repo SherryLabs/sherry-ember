@@ -1,0 +1,45 @@
+{{!-- app/templates/index.hbs --}}
+{{!-- Now much cleaner and modular 🎯 --}}
+{{page-title "Home"}}
+
+<div class="welcome">
+  {{!-- Turnkey Component --}}
+  <TurnkeyConnect 
+    @email={{this.email}}
+    @isConnected={{this.turnkeyAuth.isConnected}}
+    @address={{this.turnkeyAuth.address}}
+    @isConnecting={{eq this.status "connecting"}}
+    @error={{if (eq this.status "error") this.errorMsg}}
+    @onConnect={{this.connectTurnkey}}
+    @onDisconnect={{this.disconnectTurnkey}}
+  />
+
+  {{!-- Wallet Balance Component --}}
+  <WalletBalance 
+    @address={{this.turnkeyAuth.address}}
+  />
+
+  {{!-- Send AVAX Component --}}
+  <SendAvax 
+    @address={{this.turnkeyAuth.address}}
+    @balance={{this.currentBalance}}
+  />
+
+  <h2>🚀 Slinks Web Component in Ember</h2>
+
+  {{!-- Slinks Demo Component --}}
+  <SlinksDemo 
+    @isConnected={{this.isConnected}}
+    @adapter={{this.slinksAdapter}}
+    @url={{this.appUrl}}
+  />
+
+  {{!-- Information Component --}}
+  <ComponentInfo @url={{this.appUrl}} />
+
+  <div style="margin-top: 20px;">
+    <LinkTo @route="home" class="btn-link">
+      Go to Home page →
+    </LinkTo>
+  </div>
+</div>

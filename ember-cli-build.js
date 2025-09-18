@@ -6,17 +6,32 @@ module.exports = function (defaults) {
   const app = new EmberApp(defaults, {
     emberData: {
       deprecations: {
-        // New projects can safely leave this deprecation disabled.
-        // If upgrading, to opt-into the deprecated behavior, set this to true and then follow:
-        // https://deprecations.emberjs.com/id/ember-data-deprecate-store-extends-ember-object
-        // before upgrading to Ember Data 6.0
         DEPRECATE_STORE_EXTENDS_EMBER_OBJECT: false,
       },
     },
     'ember-cli-babel': { enableTypeScriptTransform: true },
-
-    // Add options here
+    autoImport: {
+      forbidEval: true,
+      webpack: {
+        node: {
+          global: true,
+          __dirname: true,
+          __filename: true
+        },
+        resolve: {
+          fallback: {
+            "process": require.resolve("process/browser.js"),
+            "buffer": require.resolve("buffer/"),
+            "stream": require.resolve("stream-browserify"),
+            "util": require.resolve("util/"),
+            "events": require.resolve("events/"),
+            "crypto": false
+          }
+        }
+      }
+    }
   });
 
+  app.import('node_modules/@sherrylinks/slinks/dist/index.css');
   return app.toTree();
 };

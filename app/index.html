@@ -12,6 +12,9 @@
     <link integrity="" rel="stylesheet" href="{{rootURL}}assets/sherry-ember.css">
 
     {{content-for "head-footer"}}
+    
+    <!-- Polyfill de process para el navegador -->
+    <script src="{{rootURL}}process-polyfill.js"></script>
   </head>
   <body>
     {{content-for "body"}}
