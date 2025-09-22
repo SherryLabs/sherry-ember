@@ -13,7 +13,6 @@ type SlinksProps = {
 };
 
 export default modifier((container: Element, [props]: [SlinksProps]) => {
-  // Reusa el mismo WC entre actualizaciones
   let wc = (container as any).__slinksWC as (HTMLElement & any) | undefined;
 
   if (!wc) {
@@ -22,7 +21,6 @@ export default modifier((container: Element, [props]: [SlinksProps]) => {
     container.appendChild(wc);
   }
 
-  // Asignar PROPIEDADES (no atributos)
   wc.adapter = props.adapter;
   wc.url = props.url;
   wc.metadata = props.metadata;
@@ -31,6 +29,5 @@ export default modifier((container: Element, [props]: [SlinksProps]) => {
   wc.enableAnalytics = !!props.enableAnalytics;
   wc.player = !!props.player;
 
-  // clases del host
   if (props.className) wc.className = props.className;
 });

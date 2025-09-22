@@ -1,0 +1,72 @@
+{{! OTP Authentication Component }}
+<section class="turnkey-section">
+  <h2>🔐 Authenticate with Email OTP</h2>
+
+  {{#if (eq @step "email")}}
+    <div class="turnkey-input-group">
+      <label>Enter your email:</label>
+      <Input @value={{@email}} placeholder="user@example.com" />
+    </div>
+    <button type="button" class="turnkey-button" disabled={{@isSending}} {{on "click" @onSendOtp}}>
+      {{if @isSending "⏳ Sending code..." "📧 Send OTP Code"}}
+    </button>
+  {{/if}}
+
+  {{#if (eq @step "verify")}}
+    <div class="turnkey-input-group">
+      <p>We sent a code to <strong>{{@email}}</strong></p>
+      <label>Enter the 6-digit code:</label>
+      <Input 
+        @value={{@otpCode}} 
+        placeholder="123456" 
+        maxlength="6" 
+        autocomplete="one-time-code"
+        inputmode="numeric"
+        pattern="[0-9]*"
+      />
+      <div class="turnkey-hint">💡 Check your email for the verification code</div>
+    </div>
+    <button type="button" class="turnkey-button" disabled={{@isVerifying}} {{on "click" @onVerifyOtp}}>
+      {{if @isVerifying "⏳ Verifying..." "✅ Verify Code"}}
+    </button>
+    <button type="button" class="turnkey-button secondary" {{on "click" @onResend}}>
+      📧 Resend Code
+    </button>
+  {{/if}}
+
+  {{#if (eq @step "complete")}}
+    <div class="turnkey-status">
+      <p>✅ Email verified successfully!</p>
+      {{#if @organizationId}}
+        <p><strong>Organization ID:</strong> <code>{{@organizationId}}</code></p>
+      {{/if}}
+    </div>
+    
+    {{#if @userExists}}
+      <div style="margin-top: 20px; padding: 15px; background: #e0f2fe; border-radius: 10px;">
+        <p style="margin: 0; color: #075985;">
+          🎉 <strong>Account found!</strong><br>
+          You can now use the "Connect with Turnkey" button to authenticate with your existing passkey.
+        </p>
+      </div>
+      
+      <button type="button" class="turnkey-button secondary" {{on "click" @onReset}}>
+        ← Back to Login
+      </button>
+    {{else}}
+      <button type="button" class="turnkey-button" disabled={{@isCompleting}} {{on "click" @onComplete}}>
+        {{if @isCompleting "⏳ Creating passkey..." "🔑 Create Passkey"}}
+      </button>
+      
+      <div class="turnkey-hint" style="margin-top: 15px;">
+        💡 This will create a passkey on your device for secure authentication
+      </div>
+    {{/if}}
+  {{/if}}
+
+  {{#if @error}}
+    <div class="turnkey-error">
+      {{@error}}
+    </div>
+  {{/if}}
+</section>

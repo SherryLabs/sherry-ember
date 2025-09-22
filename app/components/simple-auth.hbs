@@ -1,0 +1,43 @@
+{{! Simple Auth Component }}
+<section class="turnkey-section">
+  <h2>🚀 Quick Auth Setup</h2>
+
+  {{#if (not @organizationId)}}
+    <div style="text-align: center; padding: 20px;">
+      <p style="margin-bottom: 20px;">Create a basic Turnkey account for testing</p>
+      <button type="button" class="turnkey-button" disabled={{@isCreating}} {{on "click" @onCreate}}>
+        {{if @isCreating "⏳ Creating account..." "✨ Create Test Account"}}
+      </button>
+      <div class="turnkey-hint" style="margin-top: 15px;">
+        💡 This creates a basic account without email verification.<br>
+        For production accounts with email, use the OTP flow instead.
+      </div>
+    </div>
+  {{else}}
+    <div class="turnkey-status">
+      <p>✅ Account ready!</p>
+      <p><strong>Organization ID:</strong></p>
+      <code style="font-size: 0.85em; word-break: break-all;">{{@organizationId}}</code>
+    </div>
+
+    <div style="margin-top: 20px; padding: 15px; background: #f7fafc; border-radius: 10px;">
+      <p style="margin: 0 0 10px 0; font-weight: 600;">📋 Next steps:</p>
+      <ol style="margin: 10px 0; padding-left: 20px;">
+        <li>Copy your Organization ID above</li>
+        <li>Go to <a href="https://app.turnkey.com" target="_blank">Turnkey Dashboard</a></li>
+        <li>Create a wallet for this organization</li>
+        <li>Add authenticators (Passkey, OAuth, etc.)</li>
+      </ol>
+    </div>
+
+    <button type="button" class="turnkey-button secondary" {{on "click" @onReset}}>
+      🔄 Start Over
+    </button>
+  {{/if}}
+
+  {{#if @error}}
+    <div class="turnkey-error">
+      {{@error}}
+    </div>
+  {{/if}}
+</section>

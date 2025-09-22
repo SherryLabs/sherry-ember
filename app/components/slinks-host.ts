@@ -2,7 +2,7 @@ import Component from '@glimmer/component';
 import { action } from '@ember/object';
 
 interface Args {
-  adapter?: any; // Puede ser SherryAdapter cuando lo tengas configurado
+  adapter?: any; 
   url?: string;
   enableAnalytics?: boolean;
   player?: boolean;
@@ -29,11 +29,11 @@ export default class SlinksHostComponent extends Component<Args> {
       }
     });
 
-    console.log('🔗 Slinks trigger configurado con props:', props);
+    console.log('🔗 Slinks trigger config', props);
   }
 
   @action
   teardown() {
-    console.log('🔚 Slinks trigger desmontado');
+    console.log('🔚 Slinks trigger out');
   }
 }

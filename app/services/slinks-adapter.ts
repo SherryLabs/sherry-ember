@@ -17,13 +17,12 @@ import type {
 } from 'viem';
 import TurnkeyAuthService from './turnkey-auth';
 
-// Tipos mínimos alineados a tu SherryAdapter
 type SendTransactionParams = {
-  to?: string;          // viem espera Hex; castearemos
+  to?: string;         
   value?: bigint;
-  data?: string;        // idem
+  data?: string;        
   chainId?: number;
-  gasLimit?: bigint;    // si lo usas
+  gasLimit?: bigint;    
 };
 
 type WriteContractParams = {
@@ -37,7 +36,6 @@ type WriteContractParams = {
 };
 
 type ExtendedEstimateGasParams = {
-  // puedes extender según lo que realmente uses
   to?: string;
   data?: string;
   value?: bigint;
@@ -47,13 +45,11 @@ type ExtendedEstimateGasParams = {
 export default class SlinksAdapterService extends Service {
   @service declare turnkeyAuth: TurnkeyAuthService;
   
-  private chain: Chain = avalancheFuji;        // ⬅️ Cambiado a Avalanche Fuji
-  private transport: Transport = http('https://api.avax-test.network/ext/bc/C/rpc'); // RPC de Avalanche
+  private chain: Chain = avalanche;       
+  private transport: Transport = http('https://api.avax.network/ext/bc/C/rpc');
 
-  // =============== Conexión / Identidad ===============
 
   async connect(): Promise<string | null> {
-    // Usa la conexión existente de turnkey-auth
     if (!this.turnkeyAuth.isConnected) {
       throw new Error('You must first connect with Turnkey using turnkeyAuth.connect()');
     }
@@ -80,11 +76,8 @@ export default class SlinksAdapterService extends Service {
     const next = [mainnet, avalanche, avalancheFuji].find(c => c.id === chainId) ?? this.chain;
     this.chain = next;
 
-    // Note: Chain switching is handled by the shared turnkey-auth service
-    // The wallet client will use the new chain when accessed through turnkeyAuth
   }
 
-  // =================== Firmas / TX ===================
 
   async signMessage(message: string): Promise<string> {
     if (!this.turnkeyAuth.isConnected) {
@@ -111,6 +104,21 @@ export default class SlinksAdapterService extends Service {
 
     const walletClient = this.turnkeyAuth.getWalletClient();
     const account = this.turnkeyAuth.getViemAccount();
+    
+    console.log('🔍 Slinks Adapter Debug:');
+    console.log('- isConnected:', this.turnkeyAuth.isConnected);
+    console.log('- address:', this.turnkeyAuth.address);
+    console.log('- walletClient:', !!walletClient);
+    console.log('- account:', !!account);
+    console.log('- account.address:', account?.address);
+    console.log('- account.type:', account?.type);
+    console.log('- chain:', this.chain.name, '(id:', this.chain.id, ')');
+    
+    if (account?.type === 'local') {
+      console.log('⚠️ Using LOCAL account (mock) - no passkey required');
+    } else {
+      console.log('🔐 Using TURNKEY account - passkey required for signing');
+    }
     
     if (!walletClient || !account) {
       throw new Error('WalletClient or Account not available');
@@ -172,7 +180,6 @@ export default class SlinksAdapterService extends Service {
     return { hash };
   }
 
-  // =================== Lecturas / Simulaciones ===================
 
   async readContract(params: ReadContractParameters): Promise<any> {
     const publicClient = createPublicClient({ chain: this.chain, transport: this.transport });
@@ -198,7 +205,6 @@ export default class SlinksAdapterService extends Service {
   async estimateGas(params: ExtendedEstimateGasParams): Promise<bigint> {
     const publicClient = createPublicClient({ chain: this.chain, transport: this.transport });
 
-    // For estimateGas we can use the address if available
     const from = this.turnkeyAuth.isConnected ? this.turnkeyAuth.address : undefined;
 
     return publicClient.estimateGas({
@@ -209,7 +215,6 @@ export default class SlinksAdapterService extends Service {
     } as any);
   }
 
-  // =================== Esperar confirmaciones ===================
 
   async waitForTransaction(
     hash: `0x${string}`,
@@ -228,16 +233,10 @@ export default class SlinksAdapterService extends Service {
 
     const publicClient = createPublicClient({ chain: chosenChain, transport: this.transport });
 
-    // viem expone esta API desde el publicClient:
     const receipt = await publicClient.waitForTransactionReceipt({
       hash,
       confirmations: BigInt(options?.minConfirmations ?? 1),
-      // pollingInterval: options?.pollingIntervalMs, // si quieres
-      // timeout: options?.timeoutMs,                // si quieres
     } as any);
-
-    // Si quieres reportar progreso manual, aquí podrías hacer un loop con getTransactionConfirmations()
-    // y llamar options?.onProgress?.(n) antes de devolver.
 
     return receipt as TransactionReceipt;
   }

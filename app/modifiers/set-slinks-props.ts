@@ -13,7 +13,6 @@ type SlinksProps = {
 };
 
 export default modifier((element: HTMLElement, [props]: [SlinksProps]) => {
-  // Asigna **propiedades** al custom element
   Object.assign(element as any, {
     adapter: props.adapter,
     url: props.url,

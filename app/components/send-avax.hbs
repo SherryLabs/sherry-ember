@@ -9,11 +9,11 @@
 
   {{#if @address}}
     <div class="send-content">
-      {{! Formulario de envío }}
+
       {{#unless this.txHash}}
         <form {{on "submit" this.handleSend}} class="send-form">
           
-          {{! Recipient address field }}
+          
           <div class="input-group">
             <label for="recipient">Recipient address:</label>
             <Input 
@@ -28,7 +28,7 @@
             {{/if}}
           </div>
 
-          {{! Amount field }}
+     
           <div class="input-group">
             <label for="amount">Amount (AVAX):</label>
             <Input 
@@ -48,7 +48,7 @@
             {{/if}}
           </div>
 
-          {{! Transaction summary }}
+       
           {{#if this.showSummary}}
             <div class="tx-summary">
               <h4>📋 Transaction Summary:</h4>
@@ -71,7 +71,7 @@
             </div>
           {{/if}}
 
-          {{! Action buttons }}
+ 
           <div class="button-group">
             {{#if this.isConfirming}}
               <button 
@@ -108,7 +108,7 @@
         </form>
 
       {{else}}
-        {{! Transaction completed }}
+  
         <div class="tx-success">
           <div class="success-icon">✅</div>
           <h4>Transaction Sent!</h4>

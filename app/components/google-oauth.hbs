@@ -1,0 +1,33 @@
+{{! Google OAuth Component }}
+<section class="turnkey-section">
+  <h2>🔐 Sign in with Google</h2>
+
+  <div style="text-align: center; margin: 20px 0;">
+    <div id="g_id_onload"
+      data-client_id="{{@clientId}}"
+      data-callback="handleGoogleResponse"
+      data-auto_prompt="false">
+    </div>
+    
+    <div class="g_id_signin"
+      data-type="standard"
+      data-shape="rectangular"
+      data-theme="outline"
+      data-text="sign_in_with"
+      data-size="large"
+      data-logo_alignment="left">
+    </div>
+  </div>
+
+  {{#if @isProcessing}}
+    <div class="turnkey-status">
+      <p>⏳ Processing Google sign-in...</p>
+    </div>
+  {{/if}}
+
+  {{#if @error}}
+    <div class="turnkey-error">
+      {{@error}}
+    </div>
+  {{/if}}
+</section>

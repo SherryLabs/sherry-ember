@@ -14,13 +14,11 @@ interface SendAvaxArgs {
 export default class SendAvaxComponent extends Component<SendAvaxArgs> {
   @service declare turnkeyAuth: TurnkeyAuthService;
   
-  // Estados del formulario
   @tracked recipientAddress: string = '';
   @tracked amount: string = '';
   @tracked addressError: string = '';
   @tracked amountError: string = '';
   
-  // Transaction states
   @tracked isConfirming: boolean = false;
   @tracked isSending: boolean = false;
   @tracked txHash: string = '';
@@ -44,11 +42,9 @@ export default class SendAvaxComponent extends Component<SendAvaxArgs> {
   validateAndPrepare(event: Event): void {
     event.preventDefault();
     
-    // Reset errors
     this.addressError = '';
     this.amountError = '';
     
-    // Validate address
     if (!this.recipientAddress) {
       this.addressError = 'Enter an address';
       return;
@@ -59,13 +55,11 @@ export default class SendAvaxComponent extends Component<SendAvaxArgs> {
       return;
     }
     
-    // Validar que no se envíe a sí mismo
     if (this.recipientAddress.toLowerCase() === this.args.address?.toLowerCase()) {
       this.addressError = 'You cannot send AVAX to yourself';
       return;
     }
     
-    // Validate amount
     const amountNum = parseFloat(this.amount);
     const balanceNum = parseFloat(this.args.balance);
     
@@ -84,7 +78,6 @@ export default class SendAvaxComponent extends Component<SendAvaxArgs> {
       return;
     }
     
-    // Si todo está bien, mostrar confirmación
     this.isConfirming = true;
   }
 
@@ -101,8 +94,7 @@ export default class SendAvaxComponent extends Component<SendAvaxArgs> {
       console.log('Sending:', this.amount, 'AVAX');
       console.log('A:', this.recipientAddress);
       
-      // AQUÍ ES DONDE TURNKEY PIDE LA FIRMA CON TU PASSKEY
-      // Se abrirá el prompt biométrico/PIN del navegador
+   
       const hash = await this.turnkeyAuth.sendAvax(
         this.recipientAddress,
         this.amount
@@ -113,7 +105,6 @@ export default class SendAvaxComponent extends Component<SendAvaxArgs> {
       this.txHash = hash;
       this.isConfirming = false;
       
-      // Esperar confirmación en background
       this.waitForConfirmation(hash);
       
     } catch (error: any) {
@@ -142,9 +133,9 @@ export default class SendAvaxComponent extends Component<SendAvaxArgs> {
         console.log('✅ Transaction confirmed!');
         this.isConfirmed = true;
         
-        // Update balance after 2 seconds
+
         setTimeout(() => {
-          window.location.reload(); // Simple reload to update balances
+          window.location.reload(); 
         }, 2000);
       } else {
         console.error('❌ Transaction failed');

@@ -23,7 +23,6 @@ export default class WalletBalanceComponent extends Component<WalletBalanceArgs>
     super(owner, args);
   }
 
-  // Este getter se ejecuta cada vez que cambia @address
   get currentAddress() {
     if (this.args.address && !this.hasLoadedInitialBalance) {
       this.hasLoadedInitialBalance = true;
@@ -33,23 +32,19 @@ export default class WalletBalanceComponent extends Component<WalletBalanceArgs>
   }
 
   loadBalanceWithDelay() {
-    // Mostrar loading inmediatamente
     this.isLoadingBalance = true;
     
-    // Load balance after 2 seconds to ensure RPC is ready
     setTimeout(() => {
       this.loadBalance();
     }, 2000);
   }
 
   get showFaucetHint(): boolean {
-    // Show hint if balance is less than 0.001 AVAX
     return parseFloat(this.balance) < 0.001;
   }
 
   formatAddress(address: string): string {
     if (!address) return '';
-    // Formato: 0x1234...5678
     return `${address.slice(0, 6)}...${address.slice(-4)}`;
   }
 
@@ -61,7 +56,6 @@ export default class WalletBalanceComponent extends Component<WalletBalanceArgs>
 
     try {
       const balanceInAvax = await this.turnkeyAuth.getBalance();
-      // Formatear a 4 decimales
       this.balance = parseFloat(balanceInAvax).toFixed(4);
       console.log('Balance loaded:', this.balance, 'AVAX');
     } catch (error) {
@@ -83,8 +77,7 @@ export default class WalletBalanceComponent extends Component<WalletBalanceArgs>
     try {
       await navigator.clipboard.writeText(text);
       this.copied = true;
-      
-      // Reset después de 2 segundos
+
       setTimeout(() => {
         this.copied = false;
       }, 2000);

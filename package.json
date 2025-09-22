@@ -23,15 +23,19 @@
     "lint:js": "eslint . --cache",
     "lint:js:fix": "eslint . --fix",
     "lint:types": "tsc --noEmit",
-    "start": "ember serve",
+    "start": "ember serve --host 127.0.0.1",
     "test": "concurrently \"npm:lint\" \"npm:test:*\" --names \"lint,test:\" --prefixColors auto",
     "test:ember": "ember test"
   },
   "dependencies": {
+    "@hpke/chacha20poly1305": "^1.7.1",
+    "@hpke/core": "^1.7.4",
+    "@react-oauth/google": "^0.12.2",
     "@sherrylinks/slinks": "file:../slinks/packages/slinks",
     "@turnkey/http": "^3.12.0",
     "@turnkey/viem": "^0.14.0",
     "@turnkey/webauthn-stamper": "^0.6.0",
+    "jwt-decode": "^4.0.0",
     "viem": "^2.37.6"
   },
   "devDependencies": {

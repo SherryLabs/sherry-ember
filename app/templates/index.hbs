@@ -3,16 +3,74 @@
 {{page-title "Home"}}
 
 <div class="welcome">
-  {{!-- Turnkey Component --}}
-  <TurnkeyConnect 
-    @email={{this.email}}
-    @isConnected={{this.turnkeyAuth.isConnected}}
-    @address={{this.turnkeyAuth.address}}
-    @isConnecting={{eq this.status "connecting"}}
-    @error={{if (eq this.status "error") this.errorMsg}}
-    @onConnect={{this.connectTurnkey}}
-    @onDisconnect={{this.disconnectTurnkey}}
-  />
+  {{!-- Choose Authentication Method --}}
+  {{#if (not this.turnkeyAuth.isConnected)}}
+    {{#if this.useSimpleAuth}}
+      {{!-- Simple Auth Flow --}}
+      <SimpleAuth
+        @email={{this.email}}
+        @organizationId={{this.organizationId}}
+        @isCreating={{this.isCreatingAccount}}
+        @error={{this.errorMsg}}
+        @onCreate={{this.createOrFindAccount}}
+        @onReset={{this.resetSimpleAuth}}
+      />
+      <button type="button" class="turnkey-button secondary" {{on "click" (fn (mut this.useSimpleAuth) false)}}>
+        ← Back to Login Options
+      </button>
+    {{else if this.useOtpFlow}}
+      {{!-- OTP Flow Component --}}
+      <OtpAuth
+        @email={{this.email}}
+        @step={{this.otpStep}}
+        @otpCode={{this.otpCode}}
+        @organizationId={{this.organizationId}}
+        @userExists={{this.turnkeyAuth.userExists}}
+        @isSending={{this.isSending}}
+        @isVerifying={{this.isVerifying}}
+        @isCompleting={{this.isCompleting}}
+        @error={{this.errorMsg}}
+        @onSendOtp={{this.sendOtpCode}}
+        @onVerifyOtp={{this.verifyOtpCode}}
+        @onComplete={{this.completeOtpLogin}}
+        @onResend={{this.resendOtp}}
+        @onReset={{this.disconnectTurnkey}}
+      />
+      <button type="button" class="turnkey-button secondary" {{on "click" (fn (mut this.useOtpFlow) false)}}>
+        ← Back to Passkey Login
+      </button>
+    {{else}}
+      {{!-- Turnkey Component (Passkey) --}}
+      <TurnkeyConnect 
+        @email={{this.email}}
+        @isConnected={{this.turnkeyAuth.isConnected}}
+        @address={{this.turnkeyAuth.address}}
+        @isConnecting={{eq this.status "connecting"}}
+        @error={{if (eq this.status "error") this.errorMsg}}
+        @onConnect={{this.connectTurnkey}}
+        @onDisconnect={{this.disconnectTurnkey}}
+      />
+      <div style="margin-top: 10px; text-align: center;">
+        <button type="button" class="turnkey-button secondary" {{on "click" this.enableSimpleAuth}}>
+          ✨ Simple Setup (Get Organization ID)
+        </button>
+        <button type="button" class="turnkey-button secondary" {{on "click" this.enableOtpFlow}}>
+          📧 Use Email OTP
+        </button>
+      </div>
+    {{/if}}
+  {{else}}
+    {{!-- Connected State --}}
+    <div class="turnkey-section">
+      <div class="turnkey-status">
+        <span>✅ Connected:</span>
+        <code>{{this.turnkeyAuth.address}}</code>
+      </div>
+      <button type="button" class="turnkey-button disconnect" {{on "click" this.disconnectTurnkey}}>
+        Disconnect
+      </button>
+    </div>
+  {{/if}}
 
   {{!-- Wallet Balance Component --}}
   <WalletBalance 

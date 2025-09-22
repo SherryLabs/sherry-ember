@@ -18,6 +18,7 @@ module.exports = function (environment) {
       // Here you can pass flags/options to your application instance
       // when it is created
     },
+    TURNKEY_AUTH_PROXY_CONFIG_ID: '3eff4230-cc43-404c-ad60-1bbf65af346c',
   };
 
   if (environment === 'development') {
